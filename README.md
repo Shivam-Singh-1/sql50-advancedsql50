@@ -1,5 +1,7 @@
 # QueryLab
 
+[Open QueryLab](https://sql50-advancedsql50.pages.dev/) · Production deploys automatically from the main branch.
+
 Practice all 100 problems from SQL 50 and Advanced SQL 50. Each question includes a schema, an example, a MySQL solution, and local test cases. The editor saves drafts, bookmarks, and progress in the current browser profile.
 
 ## Choose a version
