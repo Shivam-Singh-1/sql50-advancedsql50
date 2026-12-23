@@ -94,3 +94,8 @@ Both versions ship the same problem catalog. If you change a question or fixture
 - `desktop/mysql.zip` contains selected files from the [official MySQL Windows distribution](https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13-winx64.zip), including its license and README. [MySQL source archives](https://downloads.mysql.com/archives/community/) are available from Oracle.
 
 QueryLab is independent of LeetCode.
+### Format SQL
+
+Click **Format SQL** or press **Alt + Shift + F** in the editor to format the entire query with four-space indentation and uppercase SQL keywords. **Ctrl + Z** undoes the change. Formatting runs locally and does not execute SQL. If the formatter cannot parse the query, it leaves the text untouched.
+
+Both builds include a browser bundle of sql-formatter (MySQL dialect) and Nearley. See `formatter-LICENSE.txt` in each web folder for versions and licenses.

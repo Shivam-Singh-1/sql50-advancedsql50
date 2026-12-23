@@ -190,3 +190,6 @@ main{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(190px,var(--mo
 .CodeMirror-hint-active{background:color-mix(in srgb,var(--blue) 22%,var(--head));color:var(--text)}
 .CodeMirror-hint-active small{color:var(--text)}
 .CodeMirror-hint:not(.CodeMirror-hint-active):hover{background:var(--line)}
+@container(max-width:540px){#rules span{display:none}#editor .tabs button{padding-inline:7px}}
+@container(max-width:400px){#format svg{display:none}#editor .tabs{gap:2px;padding-inline:4px}#editor .tabs button{padding-inline:5px}}
+@container(max-width:310px){#format span{display:none}#format svg{display:block}}

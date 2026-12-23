@@ -317,6 +317,10 @@ fn main() {
                 "text/javascript",
                 include_str!("../web/editor-tools.js").into(),
             ),
+            "/formatter.js" => (
+                "text/javascript",
+                include_str!("../web/formatter.js").into(),
+            ),
             "/app.js" => ("text/javascript", include_str!("../web/app.js").into()),
             "/style.css" => ("text/css", include_str!("../web/style.css").into()),
             "/codemirror.css" => ("text/css", include_str!("../web/codemirror.css").into()),

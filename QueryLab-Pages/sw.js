@@ -1,5 +1,5 @@
-const nameOfCache='ql-pages-b077bdcccfdd8a29';
-const assets=["./", "./favicon.svg", "./index.html", "./app.js", "./editor-tools.js", "./codemirror.js", "./codemirror.css", "./sql.js", "./style.css", "./runner.js", "./mysql-compat.js", "./sql-wasm.js", "./sql-wasm.wasm", "./problems.json"];
+const nameOfCache='ql-pages-fec11ab36b479983';
+const assets=["./", "./favicon.svg", "./index.html", "./app.js", "./formatter.js", "./editor-tools.js", "./codemirror.js", "./codemirror.css", "./sql.js", "./style.css", "./runner.js", "./mysql-compat.js", "./sql-wasm.js", "./sql-wasm.wasm", "./problems.json"];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(nameOfCache);
  await cache.addAll(assets.map(x=>new Request(new URL(x,self.location.href),{cache:'reload'})));

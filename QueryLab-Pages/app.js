@@ -6,6 +6,28 @@ const store=localStorage,starter='# Write your MySQL query statement below\n',p=
 const cm=CodeMirror.fromTextArea($('code'),{mode:'text/x-mysql',lineNumbers:true,indentUnit:4,lineWrapping:true,theme:'bench',extraKeys:{Tab:c=>c.replaceSelection('    ')}});
 if(typeof installSqlEditing==='function') installSqlEditing(cm,()=>data?.[index]?.tables||[]);
 else document.querySelector('.hint-help')?.remove();
+function formatQuery() {
+  cm.closeHint?.();
+  cm.focus();
+  const sql = cm.getValue();
+  if (!sql.trim()) return;
+  let formatted;
+  try {
+    formatted = SqlFormat.formatDialect(sql, {
+      dialect: SqlFormat.mysql, tabWidth: cm.getOption('indentUnit'), keywordCase: 'upper'
+    });
+  } catch (error) {
+    $('status').textContent = typeof SqlFormat === 'undefined' ? 'Formatter unavailable' : '⚠ Cannot format SQL';
+    return;
+  }
+  if (!formatted || formatted === sql) return;
+  const last = cm.lastLine();
+  cm.replaceRange(formatted, {line:0, ch:0}, {line:last, ch:cm.getLine(last).length}, 'formatSQL');
+  cm.setCursor(cm.posFromIndex(formatted.length));
+  $('status').textContent = 'Formatted · Ctrl+Z to undo';
+}
+$('format').onclick = formatQuery;
+cm.addKeyMap({'Shift-Alt-F': formatQuery});
 cm.on('cursorActivity',()=>{const c=cm.getCursor();$('cursor').textContent='Ln '+(c.line+1)+', Col '+(c.ch+1)});
 cm.on('change',()=>{
  if(loading||!data)return;
