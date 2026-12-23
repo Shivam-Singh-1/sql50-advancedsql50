@@ -4,6 +4,7 @@ document.querySelectorAll('[data-i]').forEach(e=>e.outerHTML=icon(e.dataset.i));
 let data,index=0,plan=0,filter='',tab=0,caseNo=0,result=false,report=null,loading=false,busy=false;
 const store=localStorage,starter='# Write your MySQL query statement below\n',p=()=>data[index],key=(s,i=index)=>'ql.'+s+data[i].id;
 const cm=CodeMirror.fromTextArea($('code'),{mode:'text/x-mysql',lineNumbers:true,indentUnit:4,lineWrapping:true,theme:'bench',extraKeys:{Tab:c=>c.replaceSelection('    ')}});
+installSqlEditing(cm,()=>data?.[index]?.tables||[]);
 cm.on('cursorActivity',()=>{const c=cm.getCursor();$('cursor').textContent='Ln '+(c.line+1)+', Col '+(c.ch+1)});
 cm.on('change',()=>{
  if(loading||!data)return;
@@ -73,6 +74,7 @@ function description(){
  }
 }
 function openProblem(i){
+ cm.closeHint();
  index=i;store.currentSQL=i;tab=caseNo=0;report=null;result=false;
  $('position').textContent=(i+1)+' / 100';$('prev').disabled=i===0;$('next').disabled=i===99;$('external').href=p().url;
  loading=true;cm.setValue(store[key('code')]??starter);cm.clearHistory();cm.setCursor(cm.lineCount()-1,0);loading=false;

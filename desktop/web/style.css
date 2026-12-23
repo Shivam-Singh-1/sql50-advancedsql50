@@ -180,3 +180,13 @@ main{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(190px,var(--mo
 #output .cases button{font-size:14px;padding:6px 10px;flex:none}
 #output .cases .selected{box-shadow:inset 0 -2px var(--mint)}
 #output .row{flex-wrap:wrap}
+
+#editor{container-type:inline-size}
+#editor .status{font-size:clamp(12px,1.9cqi,15px);gap:16px}
+@container(max-width:510px){.hint-help{display:none}}
+.CodeMirror-hints{position:absolute;z-index:30;list-style:none;margin:3px 0;padding:4px;background:var(--head);color:var(--text);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 22px var(--shade);max-height:min(245px,40vh);max-width:90vw;overflow:auto;min-width:min(245px,80vw);font:16px/1.4 var(--editor-face)}
+.CodeMirror-hint{display:flex;align-items:center;justify-content:space-between;gap:24px;white-space:pre;cursor:pointer;padding:5px 10px;border-radius:5px}
+.CodeMirror-hint small{font:12px var(--font);color:var(--muted)}
+.CodeMirror-hint-active{background:color-mix(in srgb,var(--blue) 22%,var(--head));color:var(--text)}
+.CodeMirror-hint-active small{color:var(--text)}
+.CodeMirror-hint:not(.CodeMirror-hint-active):hover{background:var(--line)}

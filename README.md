@@ -21,6 +21,8 @@ The EXE and upload ZIP are local releases excluded from Git. If you cloned the s
 3. Press **Ctrl + Enter** to run every case. Compare output and expected rows under **Result**. Use **Next failure** to navigate failed cases.
 4. **Submit** records a local solve when all cases pass. For an official submission, use **Solve on LeetCode**. Some advanced problems require Premium.
 
+Type two letters or press **Ctrl + Space** for SQL keyword, function, table, and column suggestions. Use **↑ / ↓** and **Tab** or **Enter** to accept, or **Esc** to dismiss. A space after a keyword capitalizes it. Brackets pair automatically and can wrap selected text.
+
 Drag the dividers to resize the workspace. Double-click a divider to restore its default size. Select the QueryLab logo to return home.
 
 | Difficulty | Problems | Cases per problem | Total |
