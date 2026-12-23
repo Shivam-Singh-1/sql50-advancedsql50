@@ -1,0 +1,29 @@
+# Local release artifacts. The upload folder is tracked.
+/QueryLab.exe
+/QueryLab-Pages.zip
+
+# Local tools, caches and reports
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.cache/
+.venv/
+playwright-report/
+test-results/
+*.log
+*.tmp
+*.swp
+*.bak
+
+# Editor and OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

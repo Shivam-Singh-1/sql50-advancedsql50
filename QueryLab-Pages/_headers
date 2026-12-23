@@ -1,0 +1,7 @@
+/sql-wasm.wasm
+  Content-Type: application/wasm
+/sw.js
+  Cache-Control: no-cache
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer

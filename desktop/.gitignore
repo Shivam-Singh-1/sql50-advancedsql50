@@ -1,0 +1,17 @@
+# Cargo output and local Windows builds
+/target/
+*.exe
+*.pdb
+*.ilk
+*.rs.bk
+
+# Never commit an unpacked local MySQL instance
+/mysql-8.4.13/
+/data/
+/local.key
+/init.sql
+*.pem
+*.pid
+*.ibd
+
+# Cargo.lock, mysql.zip and SQL fixtures are build inputs.

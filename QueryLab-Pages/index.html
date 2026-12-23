@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Practice 100 SQL problems locally with a MySQL editor and test cases."><title>QueryLab • SQL practice</title><link rel="stylesheet" href="./codemirror.css"><link rel="stylesheet" href="./style.css"><script defer src="./codemirror.js"></script><script defer src="./sql.js"></script><script defer src="./app.js"></script><link rel="icon" href="./favicon.svg" type="image/svg+xml"></head>
+<body class="home" data-version="7429a6919286">
+<div id="welcome">
+<nav><div class="brand"><i data-i="database"></i>QueryLab</div><button id="quit" disabled>Exit app</button></nav>
+<div class="intro">
+<div><div class="tags"><span class="Easy">SQL 50</span><span>Advanced SQL 50</span></div>
+<h1>Practice SQL.<br><span>See the result.</span></h1>
+<p>100 problems, from simple filters to window functions. Write MySQL and check your answers locally.</p>
+<button id="begin" disabled>Start practicing <i data-i="chevron-right"></i></button>
+<div id="summary"></div></div>
+<div class="preview"><div class="toolbar"><i data-i="code-xml"></i>MySQL (WASM)</div>
+<pre><span class="cm-keyword">SELECT</span> difficulty, <span class="cm-builtin">COUNT</span>(*) <span class="cm-keyword">AS</span> solved
+<span class="cm-keyword">FROM</span> problems
+<span class="cm-keyword">WHERE</span> completed = <span class="cm-number">1</span>
+<span class="cm-keyword">GROUP BY</span> difficulty;</pre>
+<div class="row"><h2><i data-i="circle-check"></i>Your progress</h2><small id="total"></small></div>
+<div class="track"><div id="complete"></div></div>
+<div id="stats"></div></div>
+</div><div class="engine"><i data-i="database"></i><span id="engine">Loading SQL engine…</span></div>
+</div>
+
+<header><div class="tools"><button class="brand" id="brand" title="Home" aria-label="QueryLab home"><i data-i="database"></i></button>
+<button id="toggle" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M3 5h18M10 12h11M3 19h18"/><path fill="currentColor" d="M3 10l3 2-3 2z"/></svg>Problem List</button>
+<div class="nav"><button id="prev" title="Previous question"><i data-i="chevron-left"></i></button><span id="position"></span><button id="next" title="Next question"><i data-i="chevron-right"></i></button></div>
+</div><div class="actions"><button id="run" title="Run all cases (Ctrl + Enter)"><i data-i="play"></i>Run</button><button id="submit"><i data-i="cloud-upload"></i>Submit</button></div><a id="external" target="_blank" rel="noopener"><i data-i="external-link"></i>Solve on LeetCode</a>
+</header>
+<dialog id="drawer" aria-label="Problem List"><aside>
+<div class="filters"><div class="row"><h2>Problems</h2><span class="spacer"></span><span id="progress"></span><button id="closeList" title="Close list"><i data-i="x"></i></button></div><div class="track"><div id="bar"></div></div>
+<label><i data-i="search"></i><input id="search" placeholder="Search problems" type="search" aria-label="Search problems"></label>
+<div id="plans"><button>All</button><button>SQL 50</button><button>Advanced</button></div></div>
+<div id="list">Loading problems…</div>
+<footer><button id="saved"><i data-i="bookmark"></i>Bookmarks</button><button id="done"><i data-i="circle-check"></i>Solved</button></footer>
+</aside><div class="split" id="drawerSplit" role="separator" tabindex="0" aria-label="Resize problem list" title="Drag to resize • Double-click to reset"></div></dialog><main>
+<section id="problem"><div class="tabs" id="tabs"><button><i data-i="file-text"></i>Problem</button><button><i data-i="table-2"></i>Example</button><button><i data-i="lightbulb"></i>Solution</button><span class="spacer"></span><button id="bookmark" title="Bookmark problem"><i data-i="bookmark"></i></button></div><article id="content"></article></section>
+<div class="split" id="colSplit" role="separator" tabindex="0" aria-label="Resize question and workspace" title="Drag to resize • Double-click to reset"></div><div class="workspace">
+<section id="editor"><div class="tabs"><h2><i data-i="code-xml"></i>Code</h2><span class="spacer"></span><button id="rules"><i data-i="book-open"></i>MySQL rules</button><button id="reset" title="Reset query"><i data-i="rotate-ccw"></i></button><button id="expand" title="Toggle full editor"><i data-i="maximize"></i></button></div>
+<div class="toolbar"><i data-i="database"></i>MySQL (WASM)<span class="spacer"></span><span id="status"></span></div>
+<textarea id="code" aria-label="SQL query"></textarea>
+<div class="status"><span id="cursor"></span><span class="spacer"></span>Ctrl + Enter to run</div></section>
+<div class="split" id="rowSplit" role="separator" tabindex="0" aria-label="Resize editor and test cases" title="Drag to resize • Double-click to reset"></div><section id="tests"><div id="bottom" class="tabs"><button><i data-i="square-check-big"></i>Test cases</button><button><i data-i="terminal"></i>Result</button><span class="spacer"></span><button id="grow" title="Resize test panel"><i data-i="chevrons-up-down"></i></button></div>
+<div id="output" aria-live="polite"></div></section></div></main>
+<dialog id="schemaDialog" aria-labelledby="schemaTitle"><div class="row"><h2 id="schemaTitle">SQL Schema</h2><span class="spacer"></span><button id="copySchema">Copy</button><form method="dialog"><button aria-label="Close SQL schema"><i data-i="x"></i></button></form></div><pre id="ddl" tabindex="0"></pre></dialog>
+<dialog id="guide"><form method="dialog"><button title="Close"><i data-i="x"></i></button></form><h2>MySQL (WASM) rules</h2>
+<ul><li>SQL runs in this browser using SQLite WebAssembly with MySQL compatibility. Some MySQL syntax, collations and error messages can differ.</li><li>Run a single SELECT or WITH query. Problem 196 allows DELETE. Changes roll back after each case.</li><li>Use single quotes for strings and backticks for identifiers. Use IS NULL to test missing values.</li><li>Match the example column names and order. Row order matters when the prompt specifies it. Duplicate rows count.</li><li>Run checks every local case. Easy has 6, Medium has 12 and Hard has 24. Submit also saves your solved status if all pass. LeetCode submissions happen on LeetCode.</li><li>Each SELECT has a 2.5 second limit and a 2,000 row cap. Timing excludes table setup. Empty outputs are compared by row count.</li></ul>
+<p>Problem data and solutions adapted from <a href="https://github.com/doocs/leetcode" target="_blank">Doocs LeetCode</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>. Independent practice tool.</p></dialog>
+<noscript>Enable JavaScript to use the SQL editor.</noscript></body></html>
