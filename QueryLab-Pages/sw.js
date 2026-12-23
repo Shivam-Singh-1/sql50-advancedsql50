@@ -1,4 +1,4 @@
-const nameOfCache='ql-pages-03f01c791f8520e4';
+const nameOfCache='ql-pages-b077bdcccfdd8a29';
 const assets=["./", "./favicon.svg", "./index.html", "./app.js", "./editor-tools.js", "./codemirror.js", "./codemirror.css", "./sql.js", "./style.css", "./runner.js", "./mysql-compat.js", "./sql-wasm.js", "./sql-wasm.wasm", "./problems.json"];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(nameOfCache);

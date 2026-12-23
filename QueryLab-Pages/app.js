@@ -4,7 +4,8 @@ document.querySelectorAll('[data-i]').forEach(e=>e.outerHTML=icon(e.dataset.i));
 let data,index=0,plan=0,filter='',tab=0,caseNo=0,result=false,report=null,loading=false,busy=false;
 const store=localStorage,starter='# Write your MySQL query statement below\n',p=()=>data[index],key=(s,i=index)=>'ql.'+s+data[i].id;
 const cm=CodeMirror.fromTextArea($('code'),{mode:'text/x-mysql',lineNumbers:true,indentUnit:4,lineWrapping:true,theme:'bench',extraKeys:{Tab:c=>c.replaceSelection('    ')}});
-installSqlEditing(cm,()=>data?.[index]?.tables||[]);
+if(typeof installSqlEditing==='function') installSqlEditing(cm,()=>data?.[index]?.tables||[]);
+else document.querySelector('.hint-help')?.remove();
 cm.on('cursorActivity',()=>{const c=cm.getCursor();$('cursor').textContent='Ln '+(c.line+1)+', Col '+(c.ch+1)});
 cm.on('change',()=>{
  if(loading||!data)return;
@@ -18,7 +19,7 @@ function list(){
  $('list').innerHTML=data.map((q,i)=>{
  const solved=!!store[key('done',i)];count+=+solved;
  if(plan&&plan!==1+Math.floor(i/50)||filter&&!store[key(filter,i)]||!(q.id+'. '+q.title).toLowerCase().includes(term))return '';
- return '<button data-index="'+i+'" title="'+esc(q.title)+' • '+q.level+'" class="'+(i===index?'current':'')+'">'+(solved?icon('circle-check'):'<span class="ring"></span>')+'<span class="name">'+q.id+'. '+esc(q.title)+'</span><span aria-label="'+q.level+'" class="level '+q.level+'"><b></b><b></b><b></b></span></button>'
+ return '<button data-index="'+i+'" title="'+esc(q.title)+' â€¢ '+q.level+'" class="'+(i===index?'current':'')+'">'+(solved?icon('circle-check'):'<span class="ring"></span>')+'<span class="name">'+q.id+'. '+esc(q.title)+'</span><span aria-label="'+q.level+'" class="level '+q.level+'"><b></b><b></b><b></b></span></button>'
  }).join('')||'<p class="empty">No matching problems</p>';
  $('bar').style.width=count+'%';$('progress').textContent=count+' / 100 solved';
  toggleTabs('plans',plan);for(const f of ['saved','done'])$(f).classList.toggle('active',filter===f);
@@ -74,7 +75,7 @@ function description(){
  }
 }
 function openProblem(i){
- cm.closeHint();
+ cm.closeHint?.();
  index=i;store.currentSQL=i;tab=caseNo=0;report=null;result=false;
  $('position').textContent=(i+1)+' / 100';$('prev').disabled=i===0;$('next').disabled=i===99;$('external').href=p().url;
  loading=true;cm.setValue(store[key('code')]??starter);cm.clearHistory();cm.setCursor(cm.lineCount()-1,0);loading=false;
@@ -85,15 +86,15 @@ function showOutput(){
  toggleTabs('bottom',+result);
  const c=p().cases[caseNo],r=report?.cases?.[caseNo];
  let html='';
- if(result&&busy)html='<p>Running locally…</p>';
+ if(result&&busy)html='<p>Running locallyâ€¦</p>';
  else if(result&&!report)html='<p class="muted">Run a query to see your results.</p>';
  else if(result&&report.error)html='<h3 class="bad">'+icon('triangle-alert')+esc(report.type)+'</h3><pre>'+esc(report.error)+'</pre>';
  else{
- if(result)html='<div class="row"><strong class="'+(report.ok?'good':'bad')+'">'+(report.ok?'Accepted':'Wrong Answer')+'</strong>'+report.cases.filter(a=>a.pass).length+'/'+p().cases.length+' passed <small>≈ '+report.ms.toFixed(2)+' ms total</small></div>';
- html+='<div class="case-head"><select id="casePick" aria-label="Choose test case">'+p().cases.map((t,i)=>'<option value="'+i+'" '+(i===caseNo?'selected':'')+'>'+(result?(report.cases[i].pass?'✓ ':'× '):'')+'Case '+(i+1)+' / '+p().cases.length+' — '+esc(t.label)+'</option>').join('')+'</select>';
+ if(result)html='<div class="row"><strong class="'+(report.ok?'good':'bad')+'">'+(report.ok?'Accepted':'Wrong Answer')+'</strong>'+report.cases.filter(a=>a.pass).length+'/'+p().cases.length+' passed <small>â‰ˆ '+report.ms.toFixed(2)+' ms total</small></div>';
+ html+='<div class="case-head"><select id="casePick" aria-label="Choose test case">'+p().cases.map((t,i)=>'<option value="'+i+'" '+(i===caseNo?'selected':'')+'>'+(result?(report.cases[i].pass?'âœ“ ':'Ã— '):'')+'Case '+(i+1)+' / '+p().cases.length+' â€” '+esc(t.label)+'</option>').join('')+'</select>';
  if(result&&!report.ok)html+='<button id="failed">Next failure</button>';
- html+='</div><div class="cases">'+p().cases.map((t,i)=>'<button class="'+(caseNo===i?'selected':'')+'" data-case="'+i+'" title="'+esc(t.label).replaceAll('"','&quot;')+'" aria-pressed="'+(caseNo===i)+'">'+(result?(report.cases[i].pass?'<em>✓</em>':'<span class="bad">×</span>'):'')+'Case '+(i+1)+'</button>').join('')+'</div>';
- if(result)html+='<h4>Your output <small>≈ '+r.ms.toFixed(2)+' ms</small></h4>'+table(r.rows);
+ html+='</div><div class="cases">'+p().cases.map((t,i)=>'<button class="'+(caseNo===i?'selected':'')+'" data-case="'+i+'" title="'+esc(t.label).replaceAll('"','&quot;')+'" aria-pressed="'+(caseNo===i)+'">'+(result?(report.cases[i].pass?'<em>âœ“</em>':'<span class="bad">Ã—</span>'):'')+'Case '+(i+1)+'</button>').join('')+'</div>';
+ if(result)html+='<h4>Your output <small>â‰ˆ '+r.ms.toFixed(2)+' ms</small></h4>'+table(r.rows);
  else html+=inputs(c);
  html+='<h4>Expected output</h4>'+table(c.expected);
  }
@@ -195,7 +196,7 @@ function failWorker(message,restart){
  if(restart)bootWorker()
 }
 function bootWorker(){
- engineState(false,'Loading SQL engine…');
+ engineState(false,'Loading SQL engineâ€¦');
  try{
   const w=new Worker('./runner.js');worker=w;
   w.onerror=e=>{if(worker===w)failWorker('SQL engine unavailable. Refresh to retry.',!!pending)};
